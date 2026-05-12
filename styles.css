@@ -1,0 +1,608 @@
+:root {
+  --bg: #f8f3e7;
+  --bg-2: #f1e6cf;
+  --card: rgba(255, 252, 246, 0.88);
+  --card-strong: #fffdf8;
+  --line: rgba(92, 71, 39, 0.14);
+  --text: #261b11;
+  --muted: #756148;
+  --accent: #eb7d47;
+  --accent-2: #0f8a71;
+  --accent-3: #f5bf53;
+  --accent-4: #174c63;
+  --success: #13885c;
+  --danger: #b24b3d;
+  --shadow: 0 22px 48px rgba(82, 54, 24, 0.12);
+  --shadow-soft: 0 8px 18px rgba(82, 54, 24, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Outfit", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(235, 125, 71, 0.22), transparent 28%),
+    radial-gradient(circle at 85% 12%, rgba(15, 138, 113, 0.17), transparent 24%),
+    radial-gradient(circle at 70% 90%, rgba(23, 76, 99, 0.08), transparent 18%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+input[type="number"] {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--text);
+  border-radius: 16px;
+  padding: 14px 16px;
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+input[type="number"]:focus {
+  border-color: rgba(15, 138, 113, 0.45);
+  box-shadow: 0 0 0 4px rgba(15, 138, 113, 0.12);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  padding: 24px;
+}
+
+.sidebar,
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.sidebar .card {
+  padding: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 4px;
+}
+
+.brand-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 800;
+  color: white;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-3) 100%);
+  box-shadow: 0 14px 28px rgba(235, 125, 71, 0.28);
+}
+
+h1,
+h2,
+h3,
+strong {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+p {
+  margin: 0;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.profile-top,
+.section-head,
+.level-head,
+.hero-actions,
+.module-meta,
+.download-row,
+.exam-head,
+.module-banner,
+.node-title,
+.input-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.stat-pill {
+  padding: 14px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(252, 246, 235, 0.9));
+  border: 1px solid var(--line);
+}
+
+.stat-pill span,
+.hero-kpi span,
+.tag,
+.formula-chip,
+.pill,
+.input-card small {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.stat-pill strong,
+.hero-kpi strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.18rem;
+}
+
+.level-wrap {
+  margin-top: 16px;
+}
+
+.progress-bar,
+.mini-meter {
+  height: 12px;
+  background: #eadfc9;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  margin-top: 8px;
+}
+
+.progress-fill,
+.mini-meter span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-3) 100%);
+  transition: width 220ms ease;
+}
+
+.weakness-list,
+.download-shortcuts,
+.download-panel,
+.exam-panel,
+.lesson-sections,
+.step-grid,
+.exam-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.weakness-list,
+.download-shortcuts,
+.download-panel,
+.exam-panel {
+  margin-top: 14px;
+}
+
+.weakness-item,
+.download-item,
+.exam-card,
+.lesson-card,
+.recommendation-card,
+.path-node,
+.result-box,
+.lesson-panel,
+.input-card,
+.case-box,
+.correction-line,
+.radio-option,
+.roadmap-step {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card-strong);
+}
+
+.weakness-item,
+.download-item,
+.exam-card,
+.result-box,
+.lesson-panel,
+.case-box,
+.correction-line,
+.roadmap-step {
+  padding: 14px;
+}
+
+.ghost-btn,
+.secondary-btn,
+.download-btn {
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
+.primary-btn {
+  padding: 12px 18px;
+  color: white;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent-2) 0%, #49a38b 100%);
+  box-shadow: 0 16px 28px rgba(15, 138, 113, 0.22);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 0.85fr;
+  gap: 20px;
+  padding: 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -40px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 191, 83, 0.32) 0%, transparent 68%);
+}
+
+.hero-copy h2 {
+  margin: 10px 0 10px;
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.03;
+  max-width: 11ch;
+}
+
+.hero-copy p:last-of-type,
+.lesson-card p,
+.weakness-item p,
+.download-item p,
+.result-box p,
+.exam-card p,
+.module-summary {
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+.hero-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.hero-kpi {
+  position: relative;
+  padding: 18px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 246, 230, 0.98));
+  border: 1px solid var(--line);
+}
+
+.path-layout,
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  gap: 18px;
+}
+
+.path-card,
+.content-card,
+.dashboard-grid .card {
+  padding: 20px;
+}
+
+.path-map {
+  margin-top: 20px;
+  display: grid;
+  gap: 16px;
+  position: relative;
+}
+
+.path-map::before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: 10px;
+  bottom: 10px;
+  width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(235, 125, 71, 0.24), rgba(15, 138, 113, 0.36));
+}
+
+.path-node {
+  position: relative;
+  padding: 18px 18px 18px 66px;
+  text-align: left;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.path-node:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.path-node::before {
+  content: attr(data-step);
+  position: absolute;
+  left: 10px;
+  top: 16px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 700;
+  background: #eadfc9;
+}
+
+.path-node.is-active::before,
+.path-node.is-complete::before {
+  color: white;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-3) 100%);
+}
+
+.path-node.is-active {
+  outline: 2px solid rgba(15, 138, 113, 0.24);
+}
+
+.path-node.is-locked {
+  opacity: 0.58;
+}
+
+.tag,
+.pill,
+.formula-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.tag {
+  background: rgba(15, 138, 113, 0.09);
+}
+
+.pill,
+.formula-chip {
+  background: rgba(235, 125, 71, 0.08);
+}
+
+.lesson-tags,
+.formula-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.content-card {
+  min-height: 680px;
+}
+
+.lesson-card {
+  padding: 22px;
+}
+
+.module-banner {
+  align-items: flex-start;
+}
+
+.module-badge-stack {
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+}
+
+.formula-panel,
+.practice-panel {
+  margin-top: 18px;
+}
+
+.case-box {
+  margin-top: 16px;
+  background: linear-gradient(180deg, rgba(245, 191, 83, 0.1), rgba(255, 255, 255, 0.9));
+}
+
+.step-grid {
+  margin-top: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.input-card {
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.input-unit {
+  min-width: 42px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.practice-actions {
+  justify-content: flex-start;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.correction-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.correction-line {
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.is-hidden {
+  display: none;
+}
+
+.feedback-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.feedback-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+}
+
+.feedback-row.ok {
+  background: rgba(19, 136, 92, 0.08);
+}
+
+.feedback-row.ko {
+  background: rgba(178, 75, 61, 0.08);
+}
+
+.result-box.success {
+  background: rgba(19, 136, 92, 0.08);
+}
+
+.result-box.danger {
+  background: rgba(178, 75, 61, 0.08);
+}
+
+.exam-question {
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid var(--line);
+}
+
+.exam-options {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.radio-option {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+}
+
+.radio-option input {
+  margin-top: 3px;
+}
+
+.shortcut-card {
+  text-align: left;
+}
+
+.roadmap-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.roadmap-step {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.roadmap-step span {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(135deg, var(--accent-4), var(--accent-2));
+  font-weight: 700;
+}
+
+.empty-state {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--muted);
+}
+
+@media (max-width: 1180px) {
+  .app-shell,
+  .hero,
+  .path-layout,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    order: 2;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 14px;
+  }
+
+  .step-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .module-banner,
+  .section-head,
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .module-badge-stack {
+    justify-items: start;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
